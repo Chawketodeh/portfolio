@@ -1,6 +1,8 @@
+"use client";
+
 import { SectionLead } from "@/components/ui/SectionLead";
 import { BarChart3, Braces, Code2, Database, GitBranch, KeyRound, Network, ServerCog, Wrench } from "lucide-react";
-import type { CSSProperties } from "react";
+import type { CSSProperties, PointerEvent } from "react";
 import type { IconType } from "react-icons";
 import {
   SiCss,
@@ -77,6 +79,26 @@ function fallbackIcon(skill: string) {
 }
 
 export function Skills() {
+  const handleCardPointerMove = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType === "touch") return;
+
+    const card = event.currentTarget;
+    const bounds = card.getBoundingClientRect();
+    const relativeX = (event.clientX - bounds.left) / Math.max(bounds.width, 1);
+    const relativeY = (event.clientY - bounds.top) / Math.max(bounds.height, 1);
+
+    card.style.setProperty("--skill-tilt-x", `${((0.5 - relativeY) * 4).toFixed(2)}deg`);
+    card.style.setProperty("--skill-tilt-y", `${((relativeX - 0.5) * 5).toFixed(2)}deg`);
+    card.classList.add("skill-card--cursor-active");
+  };
+
+  const resetCardPointer = (event: PointerEvent<HTMLElement>) => {
+    const card = event.currentTarget;
+    card.style.removeProperty("--skill-tilt-x");
+    card.style.removeProperty("--skill-tilt-y");
+    card.classList.remove("skill-card--cursor-active");
+  };
+
   return (
     <section id="skills" className="section-block skills-section" aria-labelledby="skills-title">
       <div className="shell">
@@ -91,7 +113,7 @@ export function Skills() {
 
             return (
               <div className="skill-drop" key={category.name}>
-                <article className="skill-card">
+                <article className="skill-card" onPointerMove={handleCardPointerMove} onPointerLeave={resetCardPointer}>
                   <div className="skill-card-heading">
                     <span>
                       <CategoryIcon aria-hidden="true" size={20} />
@@ -112,7 +134,7 @@ export function Skills() {
                           style={
                             {
                               "--drop-delay": `${categoryIndex * 110 + skillIndex * 70}ms`,
-                              "--wave-delay": `${1.2 + categoryIndex * 3.8 + skillIndex * 0.1}s`,
+                              "--cursor-wave-delay": `${skillIndex * 75}ms`,
                             } as CSSProperties
                           }
                         >
