@@ -1,5 +1,6 @@
 import { SectionLead } from "@/components/ui/SectionLead";
 import { Download, Mail, MapPin, Phone } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
 import { profile } from "@/data/portfolio";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -50,6 +51,14 @@ export function Contact() {
             <div className="contact-actions">
               <ButtonLink href={profile.emailHref} icon={Mail} external>
                 Send Email
+              </ButtonLink>
+              <ButtonLink
+                href={profile.whatsapp}
+                variant="secondary"
+                icon={SiWhatsapp}
+                external
+              >
+                WhatsApp
               </ButtonLink>
               <ButtonLink
                 href={profile.linkedin}

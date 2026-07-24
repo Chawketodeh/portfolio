@@ -10,6 +10,7 @@ export const profile = {
     "https://mail.google.com/mail/?view=cm&fs=1&to=chawketodeh@gmail.com",
   phone: "+216 21 787 859",
   phoneHref: "tel:+21621787859",
+  whatsapp: "https://wa.me/21621787859",
   github: "https://github.com/Chawketodeh",
   linkedin: "https://www.linkedin.com/in/chawket-odeh-14373a275/",
   instagram: "https://www.instagram.com/chawketodeh/?hl=en",
