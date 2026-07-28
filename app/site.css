@@ -271,7 +271,7 @@ button {
 }
 
 .cursor-ring {
-  z-index: 2001;
+  z-index: 3001;
   width: 34px;
   height: 34px;
   border: 1px solid rgba(103, 232, 249, 0.78);
@@ -282,7 +282,7 @@ button {
 }
 
 .cursor-dot {
-  z-index: 2002;
+  z-index: 3002;
   width: 8px;
   height: 8px;
   border-radius: 50%;

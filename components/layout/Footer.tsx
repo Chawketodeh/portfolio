@@ -48,11 +48,11 @@ export function Footer() {
         </div>
 
         <p className="footer-note">
-          © {new Date().getFullYear()} {profile.name}. All rights reserved.
+          &copy; {new Date().getFullYear()} {profile.name}. All rights reserved.
         </p>
       </div>
       <a className="floating-hire" href="#contact" aria-label="Go to contact section">
-        Hire me
+        Contact me
       </a>
       <a className="back-to-top" href="#home" aria-label="Back to top" title="Back to top">
         <ArrowUp aria-hidden="true" size={20} />
