@@ -1,0 +1,124 @@
+# Chawket Odeh - Portfolio
+
+A premium, responsive software-engineering portfolio built with Next.js. The site presents Chawket Odeh's full-stack experience, selected projects, technical toolkit, completed education, certifications, and contact details through a dark, accessible visual system.
+
+## Main technologies
+
+- Next.js 16 with the App Router
+- React 19 and TypeScript
+- Tailwind CSS 4
+- Motion for restrained reveal and navigation transitions
+- Three.js, React Three Fiber, and Drei for the optional hero system visual
+- Lucide React for interface icons
+- `next/font` for self-hosted Manrope and Space Grotesk
+
+The page is statically rendered. Navigation, scroll progress, card pointer lighting, reveal motion, and the hero canvas are isolated client components.
+
+## Local development
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Quality checks
+
+Run ESLint:
+
+```bash
+npm run lint
+```
+
+Create an optimized production build:
+
+```bash
+npm run build
+```
+
+Preview the production build:
+
+```bash
+npm run start
+```
+
+## Project structure
+
+```text
+app/
+  icon.svg                 Custom favicon
+  layout.tsx               Fonts, metadata, navigation, effects, footer
+  opengraph-image.tsx      Generated social sharing image
+  page.tsx                 Server-rendered page composition and JSON-LD
+  responsive.css           Breakpoint, hover, and reduced-motion rules
+  robots.ts                Generated robots.txt
+  sections.css             Section and card styling
+  site.css                 Design tokens, global styles, navigation, hero
+  sitemap.ts               Generated sitemap.xml
+components/
+  effects/                 Background and scroll progress
+  layout/                  Navbar and footer
+  sections/                Portfolio page sections
+  three/                   Lazy WebGL scene and CSS fallback
+  ui/                      Shared buttons, headings, motion, cards, icons
+data/
+  portfolio.ts             Typed portfolio content and verified links
+lib/
+  utils.ts                 Shared class-name helper
+public/
+  Chawket-Odeh-Resume.pdf  Current public resume
+```
+
+## Updating portfolio content
+
+Edit [`data/portfolio.ts`](./data/portfolio.ts) to update profile details, navigation, experience, projects, skills, education, certifications, languages, or soft skills. Content is kept outside JSX so updates stay consistent across sections.
+
+Only add a `repository` or `liveDemo` value after confirming that the public URL works. Project actions are omitted when a URL is not verified.
+
+## Replacing the resume
+
+1. Replace `public/Chawket-Odeh-Resume.pdf` with the latest PDF.
+2. Keep the filename unchanged so every resume action continues to work.
+3. Open `/Chawket-Odeh-Resume.pdf` locally and confirm the file renders.
+
+## Adding project screenshots
+
+The current project previews are deliberately labeled abstract CSS visuals because no verified screenshots were supplied.
+
+To add real screenshots:
+
+1. Add optimized WebP or AVIF files under `public/projects/`.
+2. Extend the `Project` interface and the relevant entry in `data/portfolio.ts` with an image path and descriptive alt text.
+3. Render the asset with `next/image`, provide intrinsic dimensions, and keep loading lazy for below-the-fold projects.
+4. Preserve the abstract visual as a fallback when an image is unavailable.
+
+## Environment variables
+
+No environment variables are required. The contact experience uses reliable email, LinkedIn, GitHub, phone, and resume actions; it does not display a non-functional form or fake success state.
+
+## Deployment on Vercel
+
+1. Push the repository to GitHub.
+2. Import it into Vercel.
+3. Keep the detected framework preset as Next.js.
+4. Use `npm run build` as the production build command.
+5. Deploy without environment variables.
+
+When the production domain changes, update `siteUrl` in `data/portfolio.ts`. That value controls canonical metadata, Open Graph URLs, structured data, the sitemap, and robots host information.
+
+## Accessibility and performance notes
+
+- Semantic landmarks, one page-level heading, a skip link, visible focus states, and keyboard-operable navigation are included.
+- The mobile menu supports Escape, backdrop close, focus placement, and background scroll locking.
+- Motion and smooth scrolling are reduced when `prefers-reduced-motion` is enabled.
+- The 3D scene is dynamically loaded, DPR-capped, disabled on small screens, paused outside the viewport, and backed by a CSS/WebGL error fallback.
+- Project visuals use CSS instead of unverified screenshots or large media assets.
+- SEO includes canonical metadata, Open Graph/Twitter data, generated imagery, JSON-LD, `robots.txt`, and `sitemap.xml`.
